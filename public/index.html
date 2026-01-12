@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Obfuscator | Protect Your Code</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> JavaScript Obfuscator</h1>
+            <p class="subtitle">Protect your JavaScript code with multiple obfuscation levels</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="code">Code Input</button>
+            <button class="tab" data-tab="file">File Upload</button>
+        </div>
+
+        <div class="tab-content active" id="code-tab">
+            <div class="input-section">
+                <div class="level-selector">
+                    <label for="level">Obfuscation Level:</label>
+                    <select id="level">
+                        <option value="easy">Easy (Basic Protection)</option>
+                        <option value="normal">Normal (Balanced)</option>
+                        <option value="hard">Hard (Maximum Protection)</option>
+                    </select>
+                </div>
+                
+                <div class="code-editor">
+                    <div class="editor-header">
+                        <span>Input JavaScript Code</span>
+                        <button id="sample-code" class="btn-small">
+                            <i class="fas fa-code"></i> Load Sample
+                        </button>
+                    </div>
+                    <textarea id="input-code" placeholder="Paste your JavaScript code here..."></textarea>
+                </div>
+
+                <button id="obfuscate-btn" class="btn-primary">
+                    <i class="fas fa-lock"></i> Obfuscate Code
+                </button>
+            </div>
+        </div>
+
+        <div class="tab-content" id="file-tab">
+            <div class="upload-section">
+                <div class="upload-area" id="drop-area">
+                    <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                    <h3>Drag & Drop JavaScript Files</h3>
+                    <p>Supports .js, .mjs, .cjs files</p>
+                    <input type="file" id="file-input" accept=".js,.mjs,.cjs" hidden>
+                    <label for="file-input" class="btn-secondary">
+                        <i class="fas fa-folder-open"></i> Choose File
+                    </label>
+                    <p class="file-info" id="file-info">No file selected</p>
+                </div>
+
+                <div class="level-selector">
+                    <label for="file-level">Obfuscation Level:</label>
+                    <select id="file-level">
+                        <option value="easy">Easy (Basic Protection)</option>
+                        <option value="normal">Normal (Balanced)</option>
+                        <option value="hard">Hard (Maximum Protection)</option>
+                    </select>
+                </div>
+
+                <button id="upload-btn" class="btn-primary" disabled>
+                    <i class="fas fa-upload"></i> Upload & Obfuscate
+                </button>
+            </div>
+        </div>
+
+        <div class="result-section hidden" id="result-section">
+            <div class="result-header">
+                <h3><i class="fas fa-file-code"></i> Obfuscated Result</h3>
+                <div class="result-meta">
+                    <span id="result-level"></span>
+                    <span id="result-size"></span>
+                    <span id="result-time"></span>
+                </div>
+            </div>
+            
+            <div class="code-editor">
+                <div class="editor-header">
+                    <span>Obfuscated Output</span>
+                    <div class="action-buttons">
+                        <button id="copy-btn" class="btn-small">
+                            <i class="far fa-copy"></i> Copy
+                        </button>
+                        <button id="download-btn" class="btn-small">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button id="clear-btn" class="btn-small">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+                <textarea id="output-code" readonly></textarea>
+            </div>
+
+            <div class="info-box">
+                <h4><i class="fas fa-info-circle"></i> Obfuscation Levels Explained:</h4>
+                <div class="level-info">
+                    <div class="level-item">
+                        <span class="level-badge easy">Easy</span>
+                        <p>Basic protection with code compression. Good for simple projects.</p>
+                    </div>
+                    <div class="level-item">
+                        <span class="level-badge normal">Normal</span>
+                        <p>Enhanced protection with string splitting and control flow flattening.</p>
+                    </div>
+                    <div class="level-item">
+                        <span class="level-badge hard">Hard</span>
+                        <p>Maximum protection with all techniques enabled. May impact performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loader hidden" id="loader">
+            <div class="spinner"></div>
+            <p>Obfuscating your code...</p>
+        </div>
+
+        <footer>
+            <p>Created by <strong>zyn</strong> | Supports CommonJS and ES Modules</p>
+            <p class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Note: Always test obfuscated code thoroughly. Some obfuscation may break functionality.
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
